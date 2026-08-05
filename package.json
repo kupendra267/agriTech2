@@ -1,0 +1,21 @@
+{
+  "name": "agritech-platform",
+  "version": "1.0.0",
+  "description": "AgriTech Agricultural Service Booking & AI Platform",
+  "scripts": {
+    "install-all": "npm install --prefix frontend && npm install --prefix backend",
+    "build": "npm run build --prefix frontend",
+    "start": "node backend/src/server.js",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend"
+  },
+  "keywords": [
+    "agritech",
+    "farming",
+    "tractor-booking",
+    "ai-disease-doctor",
+    "escrow-payments"
+  ],
+  "author": "AgriTech AI",
+  "license": "MIT"
+}
