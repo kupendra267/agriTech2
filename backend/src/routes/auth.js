@@ -15,6 +15,7 @@ const memoryUserDb = new Map();
 memoryUserDb.set('9848011223', {
   _id: 'demo_farmer_101',
   name: 'Ramesh Reddy (Farmer)',
+  email: 'ramesh.farmer@agritech.in',
   phone: '9848011223',
   passwordHash: '$2a$12$KIXH/0Z9a9d7z7J.Z7.6n.V5rO.H5h.X0y.K.Z.Y.Z', // password: '123'
   plainPassword: '123',
@@ -26,6 +27,7 @@ memoryUserDb.set('9848011223', {
 memoryUserDb.set('9848099887', {
   _id: 'demo_provider_202',
   name: 'Sri Krishna Farm Machinery',
+  email: 'srikrishna.machinery@agritech.in',
   phone: '9848099887',
   passwordHash: '$2a$12$KIXH/0Z9a9d7z7J.Z7.6n.V5rO.H5h.X0y.K.Z.Y.Z',
   plainPassword: '123',
@@ -43,7 +45,7 @@ function sanitizePhone(phoneStr) {
 // POST /api/auth/register
 router.post('/register', async (req, res) => {
   try {
-    const { name, phone, password, roles, village, district } = req.body;
+    const { name, email, phone, password, roles, village, district } = req.body;
 
     if (!name || !name.trim()) {
       return res.status(400).json({ error: 'Name is required.' });
@@ -56,6 +58,7 @@ router.post('/register', async (req, res) => {
     }
 
     const cleanPhone = sanitizePhone(phone);
+    const userEmail = email && email.trim() ? email.trim() : `${name.toLowerCase().replace(/\s+/g, '.')}@agritech.in`;
 
     // 1. Try MongoDB DB first
     try {
@@ -66,6 +69,7 @@ router.post('/register', async (req, res) => {
 
       const user = await User.create({
         name: name.trim(),
+        email: userEmail,
         phone: cleanPhone,
         password: password.trim(),
         roles: roles && roles.length > 0 ? roles : ['farmer'],
@@ -81,6 +85,7 @@ router.post('/register', async (req, res) => {
         user: {
           id: user._id,
           name: user.name,
+          email: user.email,
           phone: user.phone,
           roles: user.roles,
           village: user.village,
@@ -90,7 +95,6 @@ router.post('/register', async (req, res) => {
     } catch (mongoErr) {
       console.warn('MongoDB query failed, using resilient fallback store:', mongoErr.message);
 
-      // Memory DB fallback
       if (memoryUserDb.has(cleanPhone)) {
         return res.status(409).json({ error: 'An account with this phone number already exists. Please Sign In.' });
       }
@@ -98,6 +102,7 @@ router.post('/register', async (req, res) => {
       const newUser = {
         _id: 'user_' + Date.now(),
         name: name.trim(),
+        email: userEmail,
         phone: cleanPhone,
         plainPassword: password.trim(),
         roles: roles && roles.length > 0 ? roles : ['farmer'],
@@ -150,6 +155,7 @@ router.post('/login', async (req, res) => {
           user: {
             id: user._id,
             name: user.name,
+            email: user.email || `${user.name.toLowerCase().replace(/\s+/g, '.')}@agritech.in`,
             phone: user.phone,
             roles: user.roles,
             village: user.village,
@@ -175,6 +181,7 @@ router.post('/login', async (req, res) => {
         user: {
           id: memUser._id,
           name: memUser.name,
+          email: memUser.email || `${memUser.name.toLowerCase().replace(/\s+/g, '.')}@agritech.in`,
           phone: memUser.phone,
           roles: memUser.roles,
           village: memUser.village,
