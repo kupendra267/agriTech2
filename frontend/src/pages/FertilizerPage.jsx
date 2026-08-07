@@ -31,7 +31,15 @@ export default function FertilizerPage() {
     { id: 'ORGANIC', label: 'Organic & Bio' }
   ];
 
-  // Curated Fertilizer Comparison Dataset across real Indian Agri platforms
+  // Direct active store URLs
+  const STORE_URLS = {
+    iffco: 'https://www.iffcobazar.in',
+    bighaat: 'https://www.bighaat.com/collections/fertilizers',
+    dehaat: 'https://agrotex.in/collections/fertilizers',
+    agribegri: 'https://agribegri.com/categories/fertilizers-and-plant-growth-promoters.php',
+    kisanmart: 'https://www.iffcobazar.in'
+  };
+
   const fertilizerProducts = [
     {
       id: 'f1',
@@ -49,7 +57,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: 'FREE Delivery',
           badge: '🏷️ Lowest Subsidized Price',
-          link: 'https://www.iffcobazar.in',
+          link: STORE_URLS.iffco,
           isCheapest: true
         },
         {
@@ -59,7 +67,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: '₹30 Shipping',
           badge: '⭐ Doorstep Express',
-          link: 'https://www.bighaat.com'
+          link: STORE_URLS.bighaat
         },
         {
           name: 'DeHaat Kisan Kendra',
@@ -68,7 +76,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: '₹20 Shipping',
           badge: '🚚 Local Hub Pickup',
-          link: 'https://agrotex.in'
+          link: STORE_URLS.dehaat
         }
       ]
     },
@@ -88,7 +96,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: 'FREE Delivery',
           badge: '🏷️ Lowest Subsidized Price',
-          link: 'https://www.iffcobazar.in',
+          link: STORE_URLS.iffco,
           isCheapest: true
         },
         {
@@ -98,7 +106,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: 'FREE over ₹999',
           badge: '🚚 2-Day Delivery',
-          link: 'https://www.bighaat.com'
+          link: STORE_URLS.bighaat
         },
         {
           name: 'AgriBegri Direct',
@@ -107,7 +115,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: '₹40 Shipping',
           badge: ' Verified Dealer',
-          link: 'https://agribegri.com'
+          link: STORE_URLS.agribegri
         }
       ]
     },
@@ -127,7 +135,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: 'FREE Shipping',
           badge: '🏷️ Best E-Commerce Deal',
-          link: 'https://www.bighaat.com',
+          link: STORE_URLS.bighaat,
           isCheapest: true
         },
         {
@@ -137,16 +145,16 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: 'FREE Delivery',
           badge: ' Official IFFCO',
-          link: 'https://www.iffcobazar.in'
+          link: STORE_URLS.iffco
         },
         {
-          name: 'KisanKrishi Mart',
+          name: 'KisanKrishi Mart (Local Hub)',
           price: 1725.00,
           mrp: 1900,
           inStock: true,
           shippingFee: '₹50 Shipping',
           badge: '⚡ Local Outlet',
-          link: 'https://agrotex.in'
+          link: STORE_URLS.dehaat
         }
       ]
     },
@@ -166,7 +174,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: 'FREE Delivery',
           badge: '🏷️ Factory Direct Price',
-          link: 'https://www.iffcobazar.in',
+          link: STORE_URLS.iffco,
           isCheapest: true
         },
         {
@@ -176,7 +184,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: '₹20 Delivery',
           badge: '🌿 Fresh Stock',
-          link: 'https://agrotex.in'
+          link: STORE_URLS.dehaat
         },
         {
           name: 'BigHaat Agri Store',
@@ -185,7 +193,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: 'FREE over ₹499',
           badge: '⭐ 4.8 Rating',
-          link: 'https://www.bighaat.com'
+          link: STORE_URLS.bighaat
         }
       ]
     },
@@ -205,7 +213,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: 'FREE Delivery',
           badge: '🏷️ Official Patent Rate',
-          link: 'https://www.iffcobazar.in',
+          link: STORE_URLS.iffco,
           isCheapest: true
         },
         {
@@ -215,7 +223,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: 'FREE Delivery',
           badge: '📦 Multi-pack Combo',
-          link: 'https://www.bighaat.com'
+          link: STORE_URLS.bighaat
         }
       ]
     },
@@ -235,7 +243,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: 'FREE Shipping',
           badge: '🏷️ 26% Discount',
-          link: 'https://agribegri.com',
+          link: STORE_URLS.agribegri,
           isCheapest: true
         },
         {
@@ -245,7 +253,7 @@ export default function FertilizerPage() {
           inStock: true,
           shippingFee: '₹30 Shipping',
           badge: '🌿 Bio Certified',
-          link: 'https://www.bighaat.com'
+          link: STORE_URLS.bighaat
         }
       ]
     }
@@ -267,6 +275,10 @@ export default function FertilizerPage() {
   const totalLowestCost = (calculatedUreaBags * 266.50) + (calculatedDapBags * 1350.00) + (calculatedMopBags * 1680.00);
   const totalStandardCost = (calculatedUreaBags * 310.00) + (calculatedDapBags * 1500.00) + (calculatedMopBags * 1900.00);
   const estimatedSavings = totalStandardCost - totalLowestCost;
+
+  const handleVendorClick = (url) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -556,6 +568,7 @@ export default function FertilizerPage() {
                     {product.vendors.map((vendor, idx) => (
                       <div
                         key={idx}
+                        onClick={() => handleVendorClick(vendor.link)}
                         style={{
                           backgroundColor: vendor.isCheapest ? '#f0fdf4' : '#ffffff',
                           border: vendor.isCheapest ? '2px solid #10b981' : '1px solid #e2e8f0',
@@ -565,7 +578,16 @@ export default function FertilizerPage() {
                           alignItems: 'center',
                           justifyContent: 'space-between',
                           gap: '12px',
-                          transition: 'all 0.2s'
+                          cursor: 'pointer',
+                          transition: 'all 0.2s ease'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.transform = 'translateY(-1px)';
+                          e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.06)';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.transform = 'translateY(0)';
+                          e.currentTarget.style.boxShadow = 'none';
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -618,10 +640,12 @@ export default function FertilizerPage() {
                             </span>
                           </div>
 
-                          <a
-                            href={vendor.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleVendorClick(vendor.link);
+                            }}
                             style={{
                               display: 'flex',
                               alignItems: 'center',
@@ -633,12 +657,12 @@ export default function FertilizerPage() {
                               border: vendor.isCheapest ? 'none' : '1px solid #cbd5e1',
                               fontWeight: 800,
                               fontSize: '13px',
-                              textDecoration: 'none',
+                              cursor: 'pointer',
                               boxShadow: vendor.isCheapest ? '0 4px 12px rgba(4, 120, 87, 0.3)' : 'none'
                             }}
                           >
                             Buy Rate 🔗 <ArrowUpRight size={15} />
-                          </a>
+                          </button>
                         </div>
                       </div>
                     ))}
@@ -650,10 +674,9 @@ export default function FertilizerPage() {
                     <ShieldCheck size={16} /> 100% Genuine Certified Quality • Government Approved Mandi Rates
                   </span>
 
-                  <a
-                    href={cheapestVendor.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => handleVendorClick(cheapestVendor.link)}
                     style={{
                       backgroundColor: '#10b981',
                       color: 'white',
@@ -661,7 +684,8 @@ export default function FertilizerPage() {
                       borderRadius: '12px',
                       fontWeight: 800,
                       fontSize: '13.5px',
-                      textDecoration: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px',
@@ -669,7 +693,7 @@ export default function FertilizerPage() {
                     }}
                   >
                     Buy at Cheapest Vendor (₹{cheapestVendor.price}) <ExternalLink size={16} />
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
