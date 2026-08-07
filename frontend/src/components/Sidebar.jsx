@@ -12,7 +12,7 @@ import {
   User,
   LogOut,
   X,
-  ChevronLeft
+  ShoppingBag
 } from 'lucide-react';
 
 export default function Sidebar({
@@ -41,6 +41,13 @@ export default function Sidebar({
       label: 'Services',
       path: '#/services',
       icon: Tractor,
+    },
+    {
+      id: 'fertilizers',
+      label: 'Buy Fertilizers 🏷️',
+      path: '#/fertilizers',
+      icon: ShoppingBag,
+      badge: 'Low Rates',
     },
     {
       id: 'book-service',
@@ -211,9 +218,9 @@ export default function Sidebar({
 
                   {item.badge && (
                     <span style={{
-                      backgroundColor: '#ef4444',
+                      backgroundColor: item.id === 'fertilizers' ? '#10b981' : '#ef4444',
                       color: 'white',
-                      fontSize: '10.5px',
+                      fontSize: '10px',
                       fontWeight: 800,
                       padding: '2px 7px',
                       borderRadius: '10px',

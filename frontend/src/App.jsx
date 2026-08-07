@@ -13,6 +13,7 @@ import LandingPage from './pages/LandingPage';
 import AuthPage from './pages/AuthPage';
 import CropDoctorPage from './pages/CropDoctorPage';
 import MarketPricesPage from './pages/MarketPricesPage';
+import FertilizerPage from './pages/FertilizerPage';
 import ChatbotDrawer from './components/ChatbotDrawer';
 import SmsModal from './components/SmsModal';
 import { offlineStore } from './utils/offlineStore';
@@ -147,6 +148,9 @@ export default function App() {
             selectedLocation={selectedLocation}
           />
         );
+
+      case '#/fertilizers':
+        return <FertilizerPage />;
 
       case '#/book-service':
         return (
