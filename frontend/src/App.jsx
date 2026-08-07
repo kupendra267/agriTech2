@@ -136,6 +136,7 @@ export default function App() {
             user={currentUser}
             currentRole={currentRole}
             selectedLocation={selectedLocation}
+            onChangeLocation={handleChangeLocation}
             bookings={userBookings}
           />
         );
@@ -146,6 +147,7 @@ export default function App() {
             currentUser={currentUser}
             currentRole={currentRole}
             selectedLocation={selectedLocation}
+            onChangeLocation={handleChangeLocation}
           />
         );
 

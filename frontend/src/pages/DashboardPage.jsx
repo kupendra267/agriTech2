@@ -14,8 +14,9 @@ import {
   MapPin,
   Clock
 } from 'lucide-react';
+import WeatherWidget from '../components/WeatherWidget';
 
-export default function DashboardPage({ user, currentRole, selectedLocation, bookings = [] }) {
+export default function DashboardPage({ user, currentRole, selectedLocation, onChangeLocation, bookings = [] }) {
   const isFarmer = currentRole === 'farmer';
 
   // Stats computation
@@ -115,6 +116,12 @@ export default function DashboardPage({ user, currentRole, selectedLocation, boo
           <CalendarPlus size={18} /> Book New Service
         </button>
       </div>
+
+      {/* Live Agricultural Weather Advisory Widget */}
+      <WeatherWidget
+        location={selectedLocation}
+        onLocationChange={onChangeLocation}
+      />
 
       {/* Overview Stat Cards */}
       <div style={{
@@ -267,6 +274,30 @@ export default function DashboardPage({ user, currentRole, selectedLocation, boo
           </button>
 
           <button
+            onClick={() => window.location.hash = '#/fertilizers'}
+            style={{
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '16px',
+              padding: '16px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              cursor: 'pointer',
+              boxShadow: '0 2px 6px rgba(0,0,0,0.02)',
+              textAlign: 'left'
+            }}
+          >
+            <div style={{ backgroundColor: '#ecfdf5', color: '#10b981', padding: '10px', borderRadius: '12px' }}>
+              <Sparkles size={20} />
+            </div>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '14px', color: '#0f172a' }}>Buy Fertilizers</div>
+              <div style={{ fontSize: '12px', color: '#64748b' }}>Compare IFFCO & store rates</div>
+            </div>
+          </button>
+
+          <button
             onClick={() => window.location.hash = '#/disease-doctor'}
             style={{
               backgroundColor: '#ffffff',
@@ -311,30 +342,6 @@ export default function DashboardPage({ user, currentRole, selectedLocation, boo
             <div>
               <div style={{ fontWeight: 700, fontSize: '14px', color: '#0f172a' }}>Live Mandi Prices</div>
               <div style={{ fontSize: '12px', color: '#64748b' }}>Paddy, Cotton & Chilli</div>
-            </div>
-          </button>
-
-          <button
-            onClick={() => window.location.hash = '#/analytics'}
-            style={{
-              backgroundColor: '#ffffff',
-              border: '1px solid #e2e8f0',
-              borderRadius: '16px',
-              padding: '16px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              cursor: 'pointer',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.02)',
-              textAlign: 'left'
-            }}
-          >
-            <div style={{ backgroundColor: '#faf5ff', color: '#9333ea', padding: '10px', borderRadius: '12px' }}>
-              <BarChart3 size={20} />
-            </div>
-            <div>
-              <div style={{ fontWeight: 700, fontSize: '14px', color: '#0f172a' }}>Analytics Insights</div>
-              <div style={{ fontSize: '12px', color: '#64748b' }}>Demand & Revenue trends</div>
             </div>
           </button>
         </div>

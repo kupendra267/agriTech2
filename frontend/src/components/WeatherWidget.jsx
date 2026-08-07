@@ -15,17 +15,41 @@ export default function WeatherWidget({ location, onLocationChange }) {
     'Hyderabad, Telangana',
     'Warangal, Telangana',
     'Guntur, Andhra Pradesh',
-    'Vijayawada, Andhra Pradesh'
+    'Vijayawada, Andhra Pradesh',
+    'Khammam, Telangana',
+    'Karimnagar, Telangana',
+    'Nizamabad, Telangana',
+    'Nalgonda, Telangana',
+    'Visakhapatnam, Andhra Pradesh',
+    'Kurnool, Andhra Pradesh',
+    'Tirupati, Andhra Pradesh',
+    'Rajamahendravaram, AP'
   ];
+
+  // District fallback generator for offline / fallback mode
+  const DISTRICT_FALLBACKS = {
+    'Hyderabad, Telangana': { temp: 29, condition: '🌧️ Heavy Rain Expected (85%)', humidity: 84, windSpeed: 16, rainProbability: 85, uvIndex: 5 },
+    'Warangal, Telangana': { temp: 32, condition: '⛅ Partly Cloudy & Dry', humidity: 62, windSpeed: 9, rainProbability: 15, uvIndex: 8 },
+    'Guntur, Andhra Pradesh': { temp: 35, condition: '☀️ Hot & Sunny Day', humidity: 52, windSpeed: 12, rainProbability: 5, uvIndex: 9 },
+    'Vijayawada, Andhra Pradesh': { temp: 33, condition: '🌤️ Warm & Humid', humidity: 75, windSpeed: 14, rainProbability: 40, uvIndex: 7 },
+    'Khammam, Telangana': { temp: 31, condition: '🌦️ Moderate Light Showers', humidity: 78, windSpeed: 11, rainProbability: 65, uvIndex: 6 },
+    'Karimnagar, Telangana': { temp: 30, condition: '🌤️ Clear Sky & Breezy', humidity: 58, windSpeed: 10, rainProbability: 10, uvIndex: 7 },
+    'Nizamabad, Telangana': { temp: 34, condition: '☀️ Sunny & Clear', humidity: 50, windSpeed: 13, rainProbability: 0, uvIndex: 9 },
+    'Nalgonda, Telangana': { temp: 33, condition: '🌤️ Scattered Clouds', humidity: 60, windSpeed: 12, rainProbability: 20, uvIndex: 8 },
+    'Visakhapatnam, Andhra Pradesh': { temp: 28, condition: '🌧️ Coastal Squall & Rain', humidity: 88, windSpeed: 22, rainProbability: 90, uvIndex: 4 },
+    'Kurnool, Andhra Pradesh': { temp: 36, condition: '🔥 Dry Heatwave Advisory', humidity: 45, windSpeed: 15, rainProbability: 0, uvIndex: 10 },
+    'Tirupati, Andhra Pradesh': { temp: 32, condition: '⛅ Pleasant & Breezy', humidity: 68, windSpeed: 14, rainProbability: 25, uvIndex: 7 },
+    'Rajamahendravaram, AP': { temp: 31, condition: '🌦️ Drizzle & High Humidity', humidity: 82, windSpeed: 10, rainProbability: 55, uvIndex: 6 }
+  };
 
   useEffect(() => {
     fetchWeather();
-    // Live weather auto-refresh every 30 seconds
+    // Live weather auto-refresh every 45 seconds
     const timer = setInterval(() => {
       fetchWeather(true);
-    }, 30000);
+    }, 45000);
     return () => clearInterval(timer);
-  }, [location]);
+  }, [location, locName]);
 
   const fetchWeather = async (silent = false) => {
     if (!silent) setLoading(true);
@@ -39,29 +63,66 @@ export default function WeatherWidget({ location, onLocationChange }) {
       setWeatherData(res.data);
       setLastUpdated(new Date());
     } catch (err) {
-      // Local fallback weather data
-      setWeatherData({
-        location: locName,
-        temp: 29,
-        condition: 'Rain & Thunderstorm Expected (85%)',
-        humidity: 84,
-        windSpeed: 16,
-        rainProbability: 85,
-        uvIndex: 4,
-        advisories: [
+      // Dynamic fallback based on selected city name
+      const fallback = DISTRICT_FALLBACKS[locName] || DISTRICT_FALLBACKS['Hyderabad, Telangana'];
+
+      let advisories = [];
+      if (fallback.rainProbability >= 60) {
+        advisories = [
           {
             type: 'IRRIGATION',
             severity: 'CRITICAL',
             title: '🌧️ Delay Irrigation Advisory',
-            message: 'Rain expected within 24 hours. Delay planned irrigation to avoid waterlogging and fertilizer washout.'
+            message: `High rain chance (${fallback.rainProbability}%) forecast for ${locName}. Postpone planned field irrigation to avoid waterlogging.`
           },
           {
             type: 'SPRAYING',
             severity: 'WARNING',
             title: '⚠️ Avoid Chemical Spraying',
-            message: 'High humidity (>80%) and imminent rainfall. Postpone pesticide spraying until weather clears.'
+            message: 'Impending rainfall will wash away pesticide sprays. Postpone until weather clears.'
           }
-        ]
+        ];
+      } else if (fallback.temp >= 34) {
+        advisories = [
+          {
+            type: 'IRRIGATION',
+            severity: 'RECOMMENDED',
+            title: '💧 Early Morning Drip Irrigation',
+            message: `Peak temperature reaching ${fallback.temp}°C in ${locName}. Irrigate early morning (5:30 AM – 8:00 AM) to maximize soil absorption.`
+          },
+          {
+            type: 'SPRAYING',
+            severity: 'OPTIMAL',
+            title: '✨ Drone Spraying Window Open',
+            message: 'Low wind speed and dry weather. Ideal for drone pesticide application (6 AM – 10 AM).'
+          }
+        ];
+      } else {
+        advisories = [
+          {
+            type: 'SPRAYING',
+            severity: 'OPTIMAL',
+            title: '✨ Favorable Spraying Weather',
+            message: `Balanced temperature (${fallback.temp}°C) and wind in ${locName}. Good window for foliar feeding.`
+          },
+          {
+            type: 'IRRIGATION',
+            severity: 'OPTIMAL',
+            title: '🌱 Standard Irrigation Recommended',
+            message: 'Soil moisture levels are stable. Maintain standard crop watering cycle.'
+          }
+        ];
+      }
+
+      setWeatherData({
+        location: locName,
+        temp: fallback.temp,
+        condition: fallback.condition,
+        humidity: fallback.humidity,
+        windSpeed: fallback.windSpeed,
+        rainProbability: fallback.rainProbability,
+        uvIndex: fallback.uvIndex,
+        advisories
       });
       setLastUpdated(new Date());
     } finally {
@@ -70,13 +131,15 @@ export default function WeatherWidget({ location, onLocationChange }) {
   };
 
   const handleCitySelect = (newLoc) => {
-    if (onLocationChange) onLocationChange({ name: newLoc });
+    if (onLocationChange) {
+      onLocationChange({ name: newLoc });
+    }
   };
 
   if (loading && !weatherData) {
     return (
-      <div style={{ padding: '16px', background: '#f0fdf4', borderRadius: '14px', border: '1px solid #bbf7d0', textAlign: 'center', color: '#166534' }}>
-        Loading live agricultural weather advisory...
+      <div style={{ padding: '16px', background: '#f0fdf4', borderRadius: '14px', border: '1px solid #bbf7d0', textAlign: 'center', color: '#166534', fontWeight: 600 }}>
+        Loading live agricultural weather advisory for {locName}...
       </div>
     );
   }
@@ -112,20 +175,20 @@ export default function WeatherWidget({ location, onLocationChange }) {
             value={isLiveGps ? 'LIVE' : locName}
             onChange={(e) => handleCitySelect(e.target.value)}
             style={{
-              background: 'rgba(255, 255, 255, 0.12)',
+              background: 'rgba(255, 255, 255, 0.15)',
               color: 'white',
-              border: '1px solid rgba(255, 255, 255, 0.25)',
+              border: '1px solid rgba(255, 255, 255, 0.3)',
               borderRadius: '8px',
               padding: '6px 12px',
               fontSize: '0.9rem',
-              fontWeight: 600,
+              fontWeight: 700,
               outline: 'none',
               cursor: 'pointer'
             }}
           >
             {isLiveGps && <option value="LIVE">{locName}</option>}
             {LOCATIONS.map((loc, i) => (
-              <option key={i} value={loc} style={{ color: '#1e293b' }}>
+              <option key={i} value={loc} style={{ color: '#1e293b', fontWeight: 600 }}>
                 {loc}
               </option>
             ))}
@@ -149,17 +212,17 @@ export default function WeatherWidget({ location, onLocationChange }) {
               border: 'none',
               color: 'white',
               borderRadius: '8px',
-              padding: '4px 8px',
+              padding: '5px 10px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
-              gap: '4px',
+              gap: '5px',
               fontSize: '0.75rem',
-              fontWeight: 600
+              fontWeight: 700
             }}
             title="Force refresh live weather data"
           >
-            <RefreshCw size={12} className={loading ? 'pulse-anim' : ''} /> Refresh
+            <RefreshCw size={13} className={loading ? 'pulse-anim' : ''} /> Refresh
           </button>
         </div>
       </div>
@@ -170,7 +233,7 @@ export default function WeatherWidget({ location, onLocationChange }) {
           <CloudRain size={36} color="#60a5fa" />
           <div>
             <div style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1 }}>{weatherData?.temp}°C</div>
-            <div style={{ fontSize: '0.8rem', color: '#93c5fd', marginTop: '4px' }}>{weatherData?.condition}</div>
+            <div style={{ fontSize: '0.8rem', color: '#93c5fd', marginTop: '4px', fontWeight: 600 }}>{weatherData?.condition}</div>
           </div>
         </div>
 
@@ -205,7 +268,7 @@ export default function WeatherWidget({ location, onLocationChange }) {
       {/* Actionable Agricultural Advisories */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#93c5fd', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-          Smart Farmer Weather Recommendations
+          Smart Farmer Weather Recommendations for {weatherData?.location || locName}
         </div>
         {weatherData?.advisories && weatherData.advisories.map((adv, idx) => (
           <div
